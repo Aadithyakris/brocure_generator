@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Brochure Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2em; }
+    .brochure-preview { margin-top: 2em; border: 1px solid #ddd; padding: 1em; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <h1>🧠 AI Brochure Generator</h1>
+  <form method="POST">
+    <label>Company Name:</label><br>
+    <input type="text" name="company" required><br><br>
+
+    <label>Company Website URL:</label><br>
+    <input type="url" name="url" required><br><br>
+
+
+    <button type="submit">Generate Brochure</button>
+  </form>
+
+  {% if brochure_html %}
+    <div class="brochure-preview">
+      <h2>📄 Generated Brochure</h2>
+      <div>{{ brochure_html|safe }}</div>
+    </div>
+  {% endif %}
+</body>
+</html>
